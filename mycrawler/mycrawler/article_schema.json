@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "url": { "type": "string", "format": "uri" },
+    "title": { "type": ["string", "null"] },
+    "publish_date": { "type": ["string", "null"] },
+    "author": { "type": ["string", "null"] },
+    "raw_html": { "type": ["string", "null"] },
+    "clean_text": { "type": ["string", "null"] }
+  },
+  "required": ["url", "title", "raw_html", "clean_text"]
+}

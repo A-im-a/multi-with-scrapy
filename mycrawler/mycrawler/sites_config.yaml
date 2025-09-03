@@ -1,0 +1,25 @@
+websites:
+  - name: blog_site
+    start_urls:
+      - "http://example-blog.com/posts"
+    crawl_depth: 2
+    follow_rules:
+      - "a.post-link::attr(href)"
+    extract_rules:
+      title: "h1.post-title::text"
+      publish_date: "span.post-date::text"
+      author: "span.post-author::text"
+      raw_html: "div.article-content"
+      clean_text: "div.article-content"
+  - name: news_site
+    start_urls:
+      - "http://example-news.com/latest"
+    crawl_depth: 3
+    follow_rules:
+      - "a.news-article-link::attr(href)"
+    extract_rules:
+      title: "h1.headline::text"
+      publish_date: "time.published-date::text"
+      author: "span.byline::text"
+      raw_html: "div.article-body"
+      clean_text: "div.article-body"
